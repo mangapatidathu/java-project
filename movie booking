@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+int main() {
+    int seats[5][5] = {0}; 
+    int row, col, choice;
+    while(1) {
+        printf("\n1. View Seats\n2. Book Seat\n3. Exit\nChoice: ");
+        scanf("%d", &choice);
+
+        if(choice == 1) {
+            printf("\n  1 2 3 4 5\n");
+            for(int i = 0; i < 5; i++) {
+                printf("%d ", i + 1);
+                for(int j = 0; j < 5; j++) {
+                    printf("%c ", seats[i][j] == 0 ? '.' : 'X');
+                }
+                printf("\n");
+            }
+        } 
+        else if(choice == 2) {
+            printf("Enter Row and Col (1-5): ");
+            scanf("%d %d", &row, &col);
+            if(seats[row-1][col-1] == 0) {
+                seats[row-1][col-1] = 1;
+                printf("Booked!\n");
+            } else {
+                printf("Already taken!\n");
+            }
+        } 
+        else {
+            break;
+        }
+    }
+    return 0;
+}
